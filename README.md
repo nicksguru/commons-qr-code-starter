@@ -48,6 +48,16 @@ See full version history on
 
 To browse the API documentation, click [here](https://nicks.guru/commons/commons-qr-code-starter/apidocs).
 
+### Usage Examples
+
+Copy-paste-ready boilerplate for the classes of this module, one page per class (docs mirror the package structure).
+
+#### `guru.nicks.commons.qrcode.utils` — QR code generation
+
+| Class | Purpose |
+|---|---|
+| [QrCodeUtils](docs/guru/nicks/commons/qrcode/utils/QrCodeUtils.md) | QR codes as ZXing `BitMatrix`, PNG written to a stream, or ASCII art |
+
 ## AI Tip
 
 Grab a 10% discount on **GLM Coding Plan**.
