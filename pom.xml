@@ -5,14 +5,14 @@
     <parent>
         <groupId>guru.nicks.commons</groupId>
         <artifactId>parent</artifactId>
-        <version>400.261214.1</version><!-- BUNDLE_VERSION -->
+        <version>400.261216.0</version><!-- BUNDLE_VERSION -->
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <!-- groupId is redundant (inherited from parent), but required by Maven Central -->
     <groupId>guru.nicks.commons</groupId>
     <artifactId>qr-code-starter</artifactId>
-    <version>400.261214.1</version><!-- BUNDLE_VERSION -->
+    <version>400.261216.0</version><!-- BUNDLE_VERSION -->
 
     <name>Nicks.Guru Commons QR Code Starter</name>
     <description>Starter for generating QR codes</description>
@@ -64,11 +64,27 @@
             <artifactId>qr-terminal</artifactId>
         </dependency>
 
+        <!-- Cucumber, JUnit, AssertJ for tests -->
+        <dependency>
+            <groupId>guru.nicks.commons</groupId>
+            <artifactId>cucumber-test-starter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- @ConstraintArguments -->
+        <dependency>
+            <groupId>am.ik.yavi</groupId>
+            <artifactId>yavi</artifactId>
+        </dependency>
         <!-- @Builder, @Slf4j, etc. -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>guru.nicks.commons</groupId>
+            <artifactId>utils</artifactId>
         </dependency>
     </dependencies>
 </project>
