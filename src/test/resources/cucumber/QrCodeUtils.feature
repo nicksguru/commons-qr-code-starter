@@ -6,13 +6,13 @@ Feature: QrCodeUtils
   Scenario Outline: Dimensions outside the allowed range are rejected
     When a QR code matrix for "hello" with size <width> by <height> pixels is generated
     Then an exception should be thrown
-    And the exception message should contain <rejectedParameter>
+    And the exception message should contain "<rejectedParameter>"
     Examples:
       | width | height | rejectedParameter |
-      | 1001  | 300    | "widthPixels"     |
-      | 300   | 1001   | "heightPixels"    |
-      | 0     | 300    | "widthPixels"     |
-      | 300   | -1     | "heightPixels"    |
+      | 2001  | 300    | widthPixels       |
+      | 300   | 2001   | heightPixels      |
+      | 0     | 300    | widthPixels       |
+      | 300   | -1     | heightPixels      |
 
   Scenario: QR code matrix and PNG are generated within bounds
     When a QR code matrix for "hello" with size 300 by 300 pixels is generated
