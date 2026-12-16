@@ -1,5 +1,6 @@
 package guru.nicks.commons.qrcode.utils;
 
+import am.ik.yavi.meta.ConstraintArguments;
 import com.github.auties00.qr.QrTerminal;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;
@@ -11,6 +12,8 @@ import lombok.experimental.UtilityClass;
 import java.io.IOException;
 import java.io.OutputStream;
 
+import static guru.nicks.commons.validation.dsl.ValiDsl.check;
+
 /**
  * QR code-related utilities.
  */
@@ -18,13 +21,22 @@ import java.io.OutputStream;
 public class QrCodeUtils {
 
     /**
+     * Hard upper bound for QR code dimensions: they sometimes come straight from HTTP requests, and unbounded values
+     * (e.g. 100000x100000) would allocate a huge {@link BitMatrix} (plus a buffered image) and OOM the JVM.
+     */
+    public static final int MAX_DIMENSION_PIXELS = 2000;
+
+    /**
      * Generates a QR code from the given content. The result can then be transformed with {@link MatrixToImageWriter}.
      *
      * @param content      content to encode as QR code
-     * @param widthPixels  QR code width
-     * @param heightPixels QR code height
+     * @param widthPixels  QR code width, between 1 and {@link #MAX_DIMENSION_PIXELS}
+     * @param heightPixels QR code height, between 1 and {@link #MAX_DIMENSION_PIXELS}
+     * @throws IllegalArgumentException width or height is out of the allowed range
      */
     public static BitMatrix generateQrCode(String content, int widthPixels, int heightPixels) {
+        checkDimensions(widthPixels, heightPixels);
+
         try {
             return new QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, widthPixels, heightPixels);
         } catch (WriterException e) {
@@ -37,11 +49,14 @@ public class QrCodeUtils {
      * Content-Type header to {@code image/png}.
      *
      * @param content      content to encode as QR code
-     * @param widthPixels  QR code width
-     * @param heightPixels QR code height
+     * @param widthPixels  QR code width, between 1 and {@link #MAX_DIMENSION_PIXELS}
+     * @param heightPixels QR code height, between 1 and {@link #MAX_DIMENSION_PIXELS}
      * @param outputStream stream to write to
+     * @throws IllegalArgumentException width or height is out of the allowed range
      */
     public static void generateQrCode(String content, int widthPixels, int heightPixels, OutputStream outputStream) {
+        checkDimensions(widthPixels, heightPixels);
+
         try {
             MatrixToImageWriter.writeToStream(generateQrCode(content, widthPixels, heightPixels), "PNG", outputStream);
         } catch (IOException e) {
@@ -58,6 +73,14 @@ public class QrCodeUtils {
      */
     public static String toAscii(BitMatrix bitMatrix) {
         return QrTerminal.toString(bitMatrix, true);
+    }
+
+    @ConstraintArguments
+    private static void checkDimensions(int widthPixels, int heightPixels) {
+        check(widthPixels, _QrCodeUtilsCheckDimensionsArgumentsMeta.WIDTHPIXELS.name())
+                .betweenInclusive(1, MAX_DIMENSION_PIXELS);
+        check(heightPixels, _QrCodeUtilsCheckDimensionsArgumentsMeta.HEIGHTPIXELS.name())
+                .betweenInclusive(1, MAX_DIMENSION_PIXELS);
     }
 
 }
